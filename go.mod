@@ -3,7 +3,7 @@ module github.com/veltylabs/pharmacy_manager
 go 1.26.8
 
 require (
-	webtyp.com/crud v0.0.27
+	webtyp.com/crud v0.0.28
 	webtyp.com/ddl v0.0.62
 	webtyp.com/events v0.1.16
 	webtyp.com/fmt v1.0.4
@@ -14,7 +14,7 @@ require (
 	webtyp.com/msgtype v0.1.2
 	webtyp.com/notify v0.2.2
 	webtyp.com/orm v0.12.33
-	webtyp.com/router v0.5.16
+	webtyp.com/router v0.5.17
 	webtyp.com/stock v0.1.4
 	webtyp.com/storage v0.2.9
 	webtyp.com/svg v0.3.30
