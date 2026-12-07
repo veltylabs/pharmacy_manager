@@ -52,6 +52,7 @@
 | [TestReadModel_ExpiringWithinDays](../tests/rules_test.go) | rule |
 | [TestCreate_PublishesChange](../tests/rules_test.go) | rule |
 | [TestTenantIsolation](../tests/tenant_test.go) | rule |
+| [TestTenant_EmptyTenantRefused](../tests/tenant_test.go) | rule |
 | [TestAlerts_AlertKinds](../tests/alerts_test.go) | rule |
 | [TestAlerts_RegisterOutput](../tests/alerts_test.go) | rule |
 | [TestAlerts_ReviewExpiring](../tests/alerts_test.go) | rule |

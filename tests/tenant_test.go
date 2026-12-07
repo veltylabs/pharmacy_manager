@@ -4,6 +4,8 @@ import (
 	"testing"
 
 	pharmacymanager "github.com/veltylabs/pharmacy_manager"
+	"webtyp.com/orm"
+	"webtyp.com/storage/mem"
 )
 
 func TestTenantIsolation(t *testing.T) {
@@ -40,5 +42,13 @@ func TestTenantIsolation(t *testing.T) {
 	_, err = m.GetBatch(tenant2, rec.BatchId)
 	if err != pharmacymanager.ErrBatchNotFound {
 		t.Errorf("expected ErrBatchNotFound, got %v", err)
+	}
+}
+
+// Sin tenant el módulo no se construye: escribiría filas que ninguna instalación ve.
+func TestTenant_EmptyTenantRefused(t *testing.T) {
+	_, err := pharmacymanager.New(orm.New(mem.New()), pharmacymanager.Deps{IDs: &testIDGen{}})
+	if err == nil {
+		t.Fatal("New with an empty TenantID must fail")
 	}
 }

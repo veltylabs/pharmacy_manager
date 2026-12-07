@@ -28,7 +28,7 @@ const (
 // Ejemplo: uso de Deps
 type Deps struct {
 	IDs        model.IDGenerator // required: the module never builds a generator
-	TenantID   string            // optional: the installation's tenant
+	TenantID   string            // required: the installation's tenant; New refuses an empty one
 	Publisher  events.Publisher  // optional: nil disables the events and the cost facts
 	MoneyScope string            // optional: the area of the business the cost facts belong to; "" disables the cost facts
 	AlertArea  string            // optional: the application's notify.Area code for this module's alerts; "" disables them
