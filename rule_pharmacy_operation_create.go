@@ -11,13 +11,13 @@ import (
 func (p *PharmacyOperation) Create(a crud.CurrentUser, tx crud.Tx, m *Module) (crud.RuleAnswer, error) {
 	eff, err := m.runOperation(tx, p, a.UserID)
 	if err != nil {
-		return 0, err
+		return crud.RuleAnswer{}, err
 	}
 	p.ActorId = a.UserID
 	p.MovementIds = movementIds(eff.movements)
 	p.CreatedAt = time.NowNano()
 	if err := m.announce(eff); err != nil {
-		return 0, err
+		return crud.RuleAnswer{}, err
 	}
-	return crud.ApplyAndPublish, nil
+	return crud.ApplyAndPublish(), nil
 }

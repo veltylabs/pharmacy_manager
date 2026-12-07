@@ -10,21 +10,21 @@ import (
 func (next *PharmacyProduct) Update(a crud.CurrentUser, tx crud.Tx, old *PharmacyProduct, fields []string, m *Module) (crud.RuleAnswer, error) {
 	merged := *old
 	if err := applyProductFields(&merged, next, fields); err != nil {
-		return 0, err
+		return crud.RuleAnswer{}, err
 	}
 	if err := checkProduct(&merged); err != nil {
-		return 0, err
+		return crud.RuleAnswer{}, err
 	}
 	if merged.Sku != old.Sku {
 		if err := checkSkuFree(tx, merged.Sku); err != nil {
-			return 0, err
+			return crud.RuleAnswer{}, err
 		}
 	}
 	merged.UpdatedAt = time.NowNano()
 	next.Price = merged.Price // crud escribe next con las columnas de fields: si price viaja, debe ser el normalizado
 	cols := []string{PharmacyProduct_.Price, PharmacyProduct_.UpdatedAt}
 	if err := tx.UpdateFields(&merged, old.Id, cols); err != nil {
-		return 0, err
+		return crud.RuleAnswer{}, err
 	}
-	return crud.ApplyAndPublish, nil
+	return crud.ApplyAndPublish(), nil
 }
