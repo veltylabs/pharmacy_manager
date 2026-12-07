@@ -28,9 +28,7 @@
 | [TestEvents_FailedOperationPublishesNothing](../tests/events_test.go) | rule |
 | [TestCostFacts_OnlyWithScopeAndCost](../tests/events_test.go) | rule |
 | [TestMount_MatchesDefinition](../tests/mount_test.go) | rule |
-| [TestMigrate_UpToDate_OnlyEnsuresTables](../tests/migrate_test.go) | rule |
-| [TestMigrate_NewField_AddsOnlyThatColumn](../tests/migrate_test.go) | rule |
-| [TestMigrate_IntrospectionFails_ReturnsErrorAndStops](../tests/migrate_test.go) | rule |
+| [TestMigrate_CreatesTablesInForeignKeyOrder](../tests/migrate_test.go) | Migrate crea las tablas de este repo en orden de clave foránea |
 | [TestListExpiring](../tests/reports_test.go) | rule |
 | [TestListLowStock](../tests/reports_test.go) | rule |
 | [TestRegisterOutput_DrawsTheEarliestExpiryFirstAndSplits](../tests/output_test.go) | rule |
