@@ -20,14 +20,14 @@ require (
 	webtyp.com/svg v0.3.30
 	webtyp.com/time v0.6.8
 	webtyp.com/unixid v0.3.2
-	webtyp.com/view v0.6.74
+	webtyp.com/view v0.6.113
 )
 
 require (
 	webtyp.com/calendar v0.1.0 // indirect
 	webtyp.com/country v0.0.2 // indirect
 	webtyp.com/definitioncheck v0.0.3 // indirect
-	webtyp.com/dom v0.13.34 // indirect
+	webtyp.com/dom v0.13.35 // indirect
 	webtyp.com/escape v0.1.0 // indirect
 	webtyp.com/files v0.0.4 // indirect
 	webtyp.com/filetype v0.1.3 // indirect
