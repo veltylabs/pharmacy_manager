@@ -9,7 +9,7 @@ require (
 	webtyp.com/fmt v1.0.5
 	webtyp.com/input v0.2.20
 	webtyp.com/lang v0.1.25
-	webtyp.com/layout v0.3.196
+	webtyp.com/layout v0.3.197
 	webtyp.com/model v0.2.37
 	webtyp.com/money v0.2.0
 	webtyp.com/msgtype v0.1.2
@@ -31,7 +31,7 @@ require (
 	webtyp.com/buildassets v0.0.1 // indirect
 	webtyp.com/calendar v0.1.1 // indirect
 	webtyp.com/color v0.1.20 // indirect
-	webtyp.com/components v0.8.102 // indirect
+	webtyp.com/components v0.8.103 // indirect
 	webtyp.com/country v0.0.6 // indirect
 	webtyp.com/crypto v0.0.34 // indirect
 	webtyp.com/css v0.4.44 // indirect
@@ -50,7 +50,6 @@ require (
 	webtyp.com/html v0.0.36 // indirect
 	webtyp.com/icons v0.0.61 // indirect
 	webtyp.com/image v0.1.30 // indirect
-	webtyp.com/js v0.1.13 // indirect
 	webtyp.com/json v0.5.40 // indirect
 	webtyp.com/jsvalue v0.1.6 // indirect
 	webtyp.com/media v0.0.54 // indirect
