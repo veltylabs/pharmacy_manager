@@ -59,7 +59,7 @@
 | [TestSeed_LoadsValidatedDemoData](../tests/seed_test.go) | rule |
 | [TestReceiveStock_AddsUpAndWritesTheLedger](../tests/receive_test.go) | rule |
 | [TestReceiveStock_Rules](../tests/receive_test.go) | rule |
-| [TestDemo_Valid](../tests/demo_test.go) | rule |
+| [TestDemo_EveryCaseOpens](../tests/demo_test.go) | Cada caso de la demo (`seed.Demo`) abre en el navegador y muestra sus pantallas |
 | [TestScreenSaveAndDelete](../tests/screen_save_test.go) | rule |
 | [TestViewConformance](../tests/conformance_test.go) | rule |
 | [TestApplyToLevel_StaleRevisionIsAConflict](../conflict_internal_test.go) | rule |

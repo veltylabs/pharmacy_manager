@@ -4,7 +4,6 @@ package pharmacymanager
 
 import (
 	"webtyp.com/model"
-	"webtyp.com/orm"
 	"webtyp.com/crud"
 	"webtyp.com/time"
 )
@@ -120,23 +119,6 @@ var PharmacyProduct_ = struct {
 	UpdatedAt: "updated_at",
 }
 
-func ReadOnePharmacyProduct(qb *orm.QB, model *PharmacyProduct) (*PharmacyProduct, error) {
-	err := qb.ReadOne()
-	if err != nil {
-		return nil, err
-	}
-	return model, nil
-}
-
-func ReadAllPharmacyProduct(qb *orm.QB) (PharmacyProductList, error) {
-	var results PharmacyProductList
-	err := qb.ReadAll(
-		func() model.Model { return &PharmacyProduct{} },
-		func(m model.Model) { results = append(results, m.(*PharmacyProduct)) },
-	)
-	return results, err
-}
-
 type PharmacyLocation struct {
 	Id string
 	TenantId string
@@ -206,23 +188,6 @@ var PharmacyLocation_ = struct {
 	IsSalesPoint: "is_sales_point",
 	IsActive: "is_active",
 	UpdatedAt: "updated_at",
-}
-
-func ReadOnePharmacyLocation(qb *orm.QB, model *PharmacyLocation) (*PharmacyLocation, error) {
-	err := qb.ReadOne()
-	if err != nil {
-		return nil, err
-	}
-	return model, nil
-}
-
-func ReadAllPharmacyLocation(qb *orm.QB) (PharmacyLocationList, error) {
-	var results PharmacyLocationList
-	err := qb.ReadAll(
-		func() model.Model { return &PharmacyLocation{} },
-		func(m model.Model) { results = append(results, m.(*PharmacyLocation)) },
-	)
-	return results, err
 }
 
 type PharmacyBatch struct {
@@ -302,23 +267,6 @@ var PharmacyBatch_ = struct {
 	UpdatedAt: "updated_at",
 }
 
-func ReadOnePharmacyBatch(qb *orm.QB, model *PharmacyBatch) (*PharmacyBatch, error) {
-	err := qb.ReadOne()
-	if err != nil {
-		return nil, err
-	}
-	return model, nil
-}
-
-func ReadAllPharmacyBatch(qb *orm.QB) (PharmacyBatchList, error) {
-	var results PharmacyBatchList
-	err := qb.ReadAll(
-		func() model.Model { return &PharmacyBatch{} },
-		func(m model.Model) { results = append(results, m.(*PharmacyBatch)) },
-	)
-	return results, err
-}
-
 func (m *PharmacyBatch) SchemaExt() []model.FieldExt {
 	return []model.FieldExt{
 		{Field: PharmacyBatchModel.Fields[2], Ref: "pharmacy_product", RefColumn: "id", OnDelete: ""},
@@ -395,23 +343,6 @@ var PharmacyStockLevel_ = struct {
 	Quantity: "quantity",
 	Revision: "revision",
 	UpdatedAt: "updated_at",
-}
-
-func ReadOnePharmacyStockLevel(qb *orm.QB, model *PharmacyStockLevel) (*PharmacyStockLevel, error) {
-	err := qb.ReadOne()
-	if err != nil {
-		return nil, err
-	}
-	return model, nil
-}
-
-func ReadAllPharmacyStockLevel(qb *orm.QB) (PharmacyStockLevelList, error) {
-	var results PharmacyStockLevelList
-	err := qb.ReadAll(
-		func() model.Model { return &PharmacyStockLevel{} },
-		func(m model.Model) { results = append(results, m.(*PharmacyStockLevel)) },
-	)
-	return results, err
 }
 
 func (m *PharmacyStockLevel) SchemaExt() []model.FieldExt {
@@ -511,23 +442,6 @@ var PharmacyMovement_ = struct {
 	Note: "note",
 	CreatedAt: "created_at",
 	CreatedBy: "created_by",
-}
-
-func ReadOnePharmacyMovement(qb *orm.QB, model *PharmacyMovement) (*PharmacyMovement, error) {
-	err := qb.ReadOne()
-	if err != nil {
-		return nil, err
-	}
-	return model, nil
-}
-
-func ReadAllPharmacyMovement(qb *orm.QB) (PharmacyMovementList, error) {
-	var results PharmacyMovementList
-	err := qb.ReadAll(
-		func() model.Model { return &PharmacyMovement{} },
-		func(m model.Model) { results = append(results, m.(*PharmacyMovement)) },
-	)
-	return results, err
 }
 
 func (m *PharmacyMovement) SchemaExt() []model.FieldExt {
@@ -1296,23 +1210,6 @@ var PharmacyOperation_ = struct {
 	ActorId: "actor_id",
 	MovementIds: "movement_ids",
 	CreatedAt: "created_at",
-}
-
-func ReadOnePharmacyOperation(qb *orm.QB, model *PharmacyOperation) (*PharmacyOperation, error) {
-	err := qb.ReadOne()
-	if err != nil {
-		return nil, err
-	}
-	return model, nil
-}
-
-func ReadAllPharmacyOperation(qb *orm.QB) (PharmacyOperationList, error) {
-	var results PharmacyOperationList
-	err := qb.ReadAll(
-		func() model.Model { return &PharmacyOperation{} },
-		func(m model.Model) { results = append(results, m.(*PharmacyOperation)) },
-	)
-	return results, err
 }
 
 func (m *PharmacyOperation) SchemaExt() []model.FieldExt {
